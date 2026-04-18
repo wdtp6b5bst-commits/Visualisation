@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Le Dilemme des Communs — Simulation Évolutive</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ── Panneau de contrôle gauche ─────────────────────────────────────── -->
+  <div id="panel">
+    <div class="panel-inner">
+
+      <div class="p-header">
+        <h1>Dilemme<br>des Communs</h1>
+        <div class="sub">simulation évolutive · PGG spatial</div>
+      </div>
+
+      <!-- Scénarios (injectés par ui.js) -->
+      <div id="sec-sc">
+        <div class="sec-title">Scénarios</div>
+      </div>
+
+      <!-- Paramètres (injectés par ui.js) -->
+      <div id="sec-par">
+        <div class="sec-title">Paramètres</div>
+      </div>
+
+      <!-- Métriques -->
+      <div id="sec-stats">
+        <div class="sec-title">État du système</div>
+        <div class="meter">
+          <div class="m-label"><span>Coopération</span><span id="cv">0%</span></div>
+          <div class="m-bar"><div class="m-fill" id="cf" style="width:0%"></div></div>
+        </div>
+        <div class="meter">
+          <div class="m-label"><span>Ressources</span><span id="rv">100%</span></div>
+          <div class="m-bar"><div class="m-fill" id="rf" style="width:100%"></div></div>
+        </div>
+        <canvas id="spark" width="240" height="55"></canvas>
+      </div>
+
+      <!-- Log événements -->
+      <div id="sec-ev">
+        <div class="sec-title">Événements</div>
+        <div id="elog"></div>
+      </div>
+
+      <button id="pbtn">⏸ Pause</button>
+
+    </div>
+  </div>
+
+  <!-- ── Zone de simulation ─────────────────────────────────────────────── -->
+  <div id="cw">
+    <canvas id="world"></canvas>
+
+    <!-- Compteur de génération -->
+    <div id="gen">GEN 0</div>
+
+    <!-- Légende couleurs -->
+    <div id="legend">
+      <div class="ld">
+        <div class="ld-dot" style="background:#44aaff; color:#44aaff"></div>
+        Coopérateur
+      </div>
+      <div class="ld">
+        <div class="ld-dot" style="background:#ffaa22; color:#ffaa22"></div>
+        Conditionnel
+      </div>
+      <div class="ld">
+        <div class="ld-dot" style="background:#ff3366; color:#ff3366"></div>
+        Défecteur
+      </div>
+    </div>
+
+    <!-- Texte narratif dynamique -->
+    <div id="narr">Initialisation…</div>
+  </div>
+
+  <!-- ── Scripts (ordre de chargement requis) ───────────────────────────── -->
+  <script src="js/config.js"></script>
+  <script src="js/simulation.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+
+</body>
+</html>
