@@ -61,8 +61,8 @@
   // ── Démarrage ─────────────────────────────────────────────────────────────
 
   function boot() {
+    Render.init(canvas);  // initialiser _canvas avant tout appel à resize()
     resize();
-    Render.init(canvas);
     UI.build(onScenario, onParamChange, onPause);
     Sim.init(W, H, params);
     UI.logEvent('Simulation initialisée');
